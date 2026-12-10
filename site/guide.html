@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Инструкция DayFlow</title>
+<meta name="description" content="Как установить DayFlow на Windows, Windows 7, Android и iPhone и как им пользоваться: задачи фразой, календарь, синхронизация, копии, горячие клавиши.">
+<meta name="theme-color" content="#111113">
+<meta property="og:image" content="https://ussuqpussu.github.io/dayflow-deskstop/about/img/home.webp">
+<link rel="canonical" href="https://ussuqpussu.github.io/dayflow-deskstop/about/guide.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<style>
+  .doc { max-width: 1000px; margin: 0 auto; padding: clamp(32px, 6vw, 72px) var(--gutter) 64px; }
+  .doc h1 { font-size: clamp(32px, 5vw, 48px); }
+  .doc .lead { max-width: 60ch; }
+  .toc { margin: 28px 0 8px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 15px; }
+  .toc a:hover { background: var(--surface); }
+  .step { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: start; padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .step.text-only { grid-template-columns: minmax(0, 1fr); }
+  .step h2 { font-size: clamp(24px, 3vw, 30px); margin-bottom: 14px; }
+  .step h3 { font-size: 18px; margin: 20px 0 8px; }
+  .step p, .step li { color: var(--muted); }
+  .step p + p { margin-top: 10px; }
+  .step ol, .step ul { margin: 8px 0 0; padding-left: 22px; }
+  .step li + li { margin-top: 6px; }
+  .step b, .step strong { color: var(--text); font-weight: 500; }
+  .step figure { margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+  kbd { font: 500 14px/1 Onest, system-ui, sans-serif; padding: 3px 7px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--surface); color: var(--text); white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  td, th { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; }
+  th { color: var(--text); font-weight: 500; }
+  .note { margin-top: 14px; padding: 14px 16px; border-radius: var(--radius); background: var(--surface); color: var(--muted); }
+  @media (max-width: 760px) {
+    .step { grid-template-columns: minmax(0, 1fr); }
+    .step figure { max-width: 260px; }
+  }
+  @media (max-width: 560px) { .top nav a:not(.nav-app) { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="icon.svg" width="28" height="28" alt="">DayFlow</a>
+  <nav><a href="./">О программе</a><a href="slides.html">Презентация</a><a class="nav-app" href="../">Открыть в браузере</a></nav>
+</header>
+
+<main class="doc">
+  <h1>Инструкция</h1>
+  <p class="lead" style="margin-top:16px">Установка на каждое устройство и все разделы программы по порядку. Читать подряд не обязательно: выберите нужный пункт.</p>
+  <ul class="toc">
+    <li><a href="#install">Установка</a></li>
+    <li><a href="#task">Новая задача</a></li>
+    <li><a href="#home">Главная</a></li>
+    <li><a href="#calendar">Календарь и статистика</a></li>
+    <li><a href="#notify">Напоминания</a></li>
+    <li><a href="#sync">Синхронизация</a></li>
+    <li><a href="#backup">Резервные копии</a></li>
+    <li><a href="#keys">Горячие клавиши</a></li>
+    <li><a href="#faq">Частые проблемы</a></li>
+  </ul>
+
+  <section class="step text-only" id="install">
+    <div>
+      <h2>1. Установка</h2>
+      <h3>Windows 10 и 11</h3>
+      <ol>
+        <li>На <a href="./#get">странице «Скачать»</a> нажмите «Скачать .exe» и запустите DayFlow-Setup.exe.</li>
+        <li>Установщик без цифровой подписи, поэтому Windows покажет синее окно SmartScreen. Нажмите <b>«Подробнее»</b>, затем <b>«Выполнить в любом случае»</b>.</li>
+        <li>После установки DayFlow появится в меню «Пуск» и на рабочем столе. Закрытие окна сворачивает программу в трей, чтобы напоминания продолжали приходить.</li>
+      </ol>
+      <h3>Windows 7</h3>
+      <ol>
+        <li>Скачайте <a href="https://github.com/ussuqpussu/dayflow-deskstop/releases/latest/download/DayFlow-Win7-Setup.exe">DayFlow-Win7-Setup.exe</a>. Это отдельная сборка: обычный .exe на Windows 7 не запустится.</li>
+        <li>Нужна 64-битная Windows 7 SP1. Если установщик не стартует, поставьте обновления системы через Центр обновления.</li>
+      </ol>
+      <h3>Android</h3>
+      <ol>
+        <li>Скачайте <a href="https://github.com/ussuqpussu/dayflow-deskstop/releases/latest/download/DayFlow.apk">DayFlow.apk</a> и откройте файл.</li>
+        <li>Телефон спросит разрешение устанавливать приложения из браузера: разрешите.</li>
+        <li>При первом напоминании разрешите уведомления и «Будильники и напоминания», иначе Android может их задерживать.</li>
+      </ol>
+      <h3>iPhone</h3>
+      <ol>
+        <li>Откройте <a href="../">приложение в Safari</a>.</li>
+        <li>Нажмите «Поделиться» → <b>«На экран Домой»</b>. Иконка DayFlow появится рядом с остальными приложениями.</li>
+        <li>Уведомления работают только из иконки на экране «Домой» и только с iOS 16.4.</li>
+      </ol>
+      <p class="note">Без установки DayFlow работает прямо в браузере по кнопке «Открыть в браузере». После первого открытия программа доступна и без интернета.</p>
+    </div>
+  </section>
+
+  <section class="step" id="task">
+    <div>
+      <h2>2. Новая задача одной фразой</h2>
+      <p>Нажмите «+» внизу экрана (на ПК — «Новая задача» или <kbd>Ctrl</kbd>+<kbd>N</kbd>) и напишите дело так, как сказали бы его вслух.</p>
+      <ol>
+        <li>Под полем появится карточка <b>«Распознано»</b>: название, дата, время и повтор, которые программа нашла во фразе.</li>
+        <li>Нажмите <b>«Применить»</b> — значения перенесутся в поля «Когда», «Время», «Повторение». Если вариантов несколько, программа попросит выбрать один.</li>
+        <li>При необходимости добавьте напоминание, категорию и заметку, затем нажмите <b>«Создать»</b>.</li>
+      </ol>
+      <p>Примеры фраз: «завтра в 10 созвон с куратором», «сдать лабу в пятницу», «каждый понедельник в 9 планёрка», «оплатить интернет 25 числа», «через 2 недели стоматолог».</p>
+      <p class="note">Если нажать «Создать», не нажав «Применить», задача сохранится с фразой целиком и на сегодня.</p>
+    </div>
+    <figure><img src="img/g-parse.webp" width="390" height="844" loading="lazy" alt="Форма новой задачи: фраза «завтра в 10 созвон с куратором» и карточка «Распознано» с кнопкой «Применить»"></figure>
+  </section>
+
+  <section class="step" id="home">
+    <div>
+      <h2>3. Главная</h2>
+      <p>Сводка дня: сколько задач всего, сделано, осталось и просрочено. Ниже лента недели: точка под днём означает, что на него есть задачи.</p>
+      <ul>
+        <li>Кружок слева от задачи отмечает её выполненной.</li>
+        <li>Нажатие на задачу открывает карточку: там можно перенести её на час, вечер, завтра или неделю, изменить или удалить.</li>
+        <li>Поиск сверху ищет по названию и заметке, кнопка рядом открывает фильтры по категориям и статусу.</li>
+      </ul>
+      <p>Синий баннер напоминает сохранить резервную копию, если её давно не было.</p>
+    </div>
+    <figure><img src="img/g-home.webp" width="390" height="844" loading="lazy" alt="Главная: баннер резервной копии, сводка дня, лента недели и задачи на сегодня и завтра"></figure>
+  </section>
+
+  <section class="step" id="calendar">
+    <div>
+      <h2>4. Календарь и статистика</h2>
+      <p><b>Календарь</b> показывает месяц с точками в дни, где есть задачи. Нажмите на день, чтобы увидеть его список. Есть режимы месяца, недели и дня.</p>
+      <p><b>Статистика</b> считает процент выполненного и строит столбцы по дням за неделю, месяц или год.</p>
+    </div>
+    <figure><img src="img/calendar.webp" width="390" height="844" loading="lazy" alt="Календарь на месяц с точками в дни задач"></figure>
+  </section>
+
+  <section class="step" id="notify">
+    <div>
+      <h2>5. Напоминания</h2>
+      <p>Раздел «Ещё → Уведомления». Включите уведомления и нажмите проверку: тестовое уведомление придёт через несколько секунд (на iPhone — в течение минуты).</p>
+      <ul>
+        <li><b>Windows и Android</b>: напоминания ставит само устройство, интернет не нужен. На ПК программа должна быть запущена (можно свёрнутой в трей).</li>
+        <li><b>iPhone</b>: напоминания приходят с сервера даже при закрытом приложении. Расписание на 14 дней вперёд обновляется при каждом открытии DayFlow.</li>
+      </ul>
+      <p>Время напоминания выбирается в самой задаче: в момент задачи, за 15 минут, за час, за день и так далее.</p>
+    </div>
+    <figure><img src="img/g-notify.webp" width="390" height="844" loading="lazy" alt="Экран «Уведомления» в разделе «Ещё»"></figure>
+  </section>
+
+  <section class="step" id="sync">
+    <div>
+      <h2>6. Синхронизация телефона и ПК</h2>
+      <ol>
+        <li>На первом устройстве: «Ещё → Синхронизация → <b>Включить на этом устройстве</b>». Программа покажет код из 24 символов.</li>
+        <li>На втором: «Ещё → Синхронизация → <b>Подключить по коду</b>» и введите этот код. Задачи обоих устройств объединятся.</li>
+        <li>Код можно посмотреть снова на любом подключённом устройстве.</li>
+      </ol>
+      <p>Задачи шифруются на устройстве ключом из кода, сервер хранит только шифротекст. Потеряли код на всех устройствах — данные в облаке не восстановить, но задачи на самих устройствах останутся.</p>
+    </div>
+    <figure><img src="img/g-sync.webp" width="390" height="844" loading="lazy" alt="Экран «Синхронизация»: «Включить на этом устройстве» и «Подключить по коду»"></figure>
+  </section>
+
+  <section class="step" id="backup">
+    <div>
+      <h2>7. Резервные копии</h2>
+      <p>«Ещё → Резервные копии». «Сохранить копию» скачивает файл со всеми задачами. «Восстановить» загружает его обратно.</p>
+      <p>Перед восстановлением программа проверяет файл и сама делает снимок текущих данных, чтобы ошибку можно было откатить.</p>
+    </div>
+    <figure><img src="img/g-backup.webp" width="390" height="844" loading="lazy" alt="Экран «Резервные копии»"></figure>
+  </section>
+
+  <section class="step" id="more">
+    <div>
+      <h2>8. Раздел «Ещё»</h2>
+      <p>Здесь собраны настройки: уведомления, синхронизация, категории, оформление, резервные копии и виджеты для iPhone через приложение Scriptable.</p>
+    </div>
+    <figure><img src="img/g-more.webp" width="390" height="844" loading="lazy" alt="Раздел «Ещё» со списком настроек"></figure>
+  </section>
+
+  <section class="step text-only" id="keys">
+    <div>
+      <h2>9. Горячие клавиши (Windows)</h2>
+      <table>
+        <tr><th>Клавиши</th><th>Действие</th></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Новая задача (работает и в русской раскладке)</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>Главная</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>2</kbd></td><td>Календарь</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>3</kbd></td><td>Статистика</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>4</kbd></td><td>Ещё</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="step text-only" id="faq">
+    <div>
+      <h2>10. Частые проблемы</h2>
+      <h3>Windows не даёт запустить установщик</h3>
+      <p>Это SmartScreen: у установщика нет платной цифровой подписи. «Подробнее» → «Выполнить в любом случае».</p>
+      <h3>На Windows 7 ошибка при запуске</h3>
+      <p>Скачан обычный .exe. Для Windows 7 нужен файл DayFlow-Win7-Setup.exe.</p>
+      <h3>Не приходят напоминания</h3>
+      <p>Проверьте «Ещё → Уведомления» и разрешения системы. На Android разрешите «Будильники и напоминания» и отключите экономию батареи для DayFlow. На iPhone откройте программу с экрана «Домой», а не из Safari.</p>
+      <h3>Фраза не разобралась</h3>
+      <p>Карточка «Распознано» появляется, только если во фразе нашлась дата, время или повтор. Задайте их вручную в полях «Когда» и «Время».</p>
+      <h3>Синхронизация не подключается</h3>
+      <p>Нужен интернет. Проверьте, что код введён полностью, 24 символа, без лишних пробелов.</p>
+      <h3>Android не обновляет приложение поверх старого</h3>
+      <p>Если стояла версия из другого источника, удалите её, предварительно сохранив резервную копию, и установите .apk заново.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>DayFlow бесплатный, код открыт.</span>
+  <a href="https://github.com/ussuqpussu/dayflow-deskstop">Исходный код на GitHub</a>
+</footer>
+</body>
+</html>

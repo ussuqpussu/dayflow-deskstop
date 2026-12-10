@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Презентация DayFlow</title>
+<meta name="description" content="Презентация проекта DayFlow: ежедневник для телефона и ПК с вводом задач фразой и шифрованной синхронизацией.">
+<meta name="theme-color" content="#111113">
+<meta property="og:image" content="https://ussuqpussu.github.io/dayflow-deskstop/about/img/home.webp">
+<link rel="canonical" href="https://ussuqpussu.github.io/dayflow-deskstop/about/slides.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#111113; --surface:#1c1c1e; --line:#2c2c2e; --text:#f2f2f7; --muted:#a1a1a8; --accent:#a8cdff; --on-accent:#082342; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
+  body { font: 400 18px/1.5 Onest, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  .slide { position: fixed; inset: 0; display: none; padding: clamp(20px, 5vw, 72px) clamp(16px, 6vw, 96px) 88px; overflow-y: auto; }
+  .slide.on { display: grid; align-content: center; }
+  h1, h2 { margin: 0; line-height: 1.1; letter-spacing: -0.015em; }
+  h1 { font-size: clamp(40px, 7vw, 84px); }
+  h2 { font-size: clamp(28px, 4.4vw, 52px); margin-bottom: clamp(16px, 3vh, 32px); }
+  em { font-style: normal; color: var(--accent); }
+  p { margin: 0; color: var(--muted); max-width: 60ch; }
+  .kicker { color: var(--accent); font-weight: 500; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 14px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .shot { max-height: 62vh; width: auto; max-width: 100%; border-radius: 22px; border: 1px solid var(--line); justify-self: center; }
+  .shot.wide { max-height: 58vh; border-radius: 12px; }
+  ul.pts { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  ul.pts li { padding-left: 22px; position: relative; color: var(--muted); }
+  ul.pts li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  ul.pts b { color: var(--text); font-weight: 500; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card b { display: block; color: var(--text); font-size: 20px; margin-bottom: 6px; }
+  .card span { color: var(--muted); font-size: 16px; }
+  .num { font-size: clamp(36px, 5vw, 56px); font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+  .phrase { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; color: var(--text); font-size: clamp(18px, 2.2vw, 24px); margin: 6px 0; }
+  .arrow { color: var(--accent); margin: 0 10px; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 clamp(16px, 4vw, 40px); border-top: 1px solid var(--line); background: rgb(17 17 19 / .9); z-index: 2; }
+  .bar a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  .bar a:hover { color: var(--text); }
+  .nav { display: flex; align-items: center; gap: 12px; }
+  .nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 20px; cursor: pointer; }
+  .nav button:hover { background: var(--surface); }
+  .nav button:focus-visible, .bar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #count { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; font-size: 15px; }
+  .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 500; margin-top: 28px; margin-right: 10px; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  @media (max-width: 820px) {
+    .two, .cards { grid-template-columns: minmax(0, 1fr); }
+    .slide.on { align-content: start; }
+    .shot { max-height: 46vh; }
+    .bar .hide-s { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="slide on" aria-label="Слайд 1">
+  <div class="kicker">Проект · Артём</div>
+  <h1>DayFlow — все дела дня <em>в одном списке</em></h1>
+  <p style="margin-top:24px;font-size:clamp(18px,2vw,22px)">Ежедневник для телефона и компьютера: задача из одной фразы, напоминания без интернета, синхронизация с шифрованием.</p>
+</section>
+
+<section class="slide" aria-label="Слайд 2">
+  <div class="kicker">Проблема</div>
+  <h2>Записать дело дольше, чем его запомнить</h2>
+  <ul class="pts">
+    <li><b>Много касаний.</b> В обычном планировщике дата, время и повтор — это три отдельных выбора.</li>
+    <li><b>Разные устройства.</b> Днём задачи на телефоне, вечером за ПК — и списки расходятся.</li>
+    <li><b>Приватность.</b> Облачные планировщики хранят ваши дела открытым текстом и требуют аккаунт.</li>
+  </ul>
+</section>
+
+<section class="slide" aria-label="Слайд 3">
+  <div class="two">
+    <div>
+      <div class="kicker">Главная идея</div>
+      <h2>Задача из одной фразы</h2>
+      <div><span class="phrase">завтра в 10 созвон с куратором</span></div>
+      <div><span class="arrow">→</span><span style="color:var(--text)">«Созвон с куратором», завтра, 10:00</span></div>
+      <p style="margin-top:18px">Программа сама находит дату, время и повтор: «каждый понедельник в 9», «25 числа», «через 2 недели». Если вариантов несколько, спрашивает, а не угадывает.</p>
+    </div>
+    <img class="shot" src="img/g-parse.webp" width="390" height="844" alt="Карточка «Распознано» в форме новой задачи">
+  </div>
+</section>
+
+<section class="slide" aria-label="Слайд 4">
+  <div class="kicker">Где работает</div>
+  <h2>Одна программа — три платформы</h2>
+  <div class="cards">
+    <div class="card"><b>Windows</b><span>Установщик .exe, боковая панель, Ctrl+N и Ctrl+1…4, трей. Отдельная сборка для Windows 7.</span></div>
+    <div class="card"><b>Android</b><span>Файл .apk. Напоминания ставит сам телефон — работают без интернета.</span></div>
+    <div class="card"><b>iPhone</b><span>Приложение с экрана «Домой» через Safari. Пуш-напоминания с сервера и виджет.</span></div>
+  </div>
+  <p style="margin-top:22px">Один код на React и TypeScript: для ПК он упакован в Electron, для Android — в Capacitor.</p>
+</section>
+
+<section class="slide" aria-label="Слайд 5">
+  <div class="two">
+    <div>
+      <div class="kicker">На компьютере</div>
+      <h2>Удобно и за ПК</h2>
+      <ul class="pts">
+        <li><b>Три колонки:</b> разделы, список, открытая задача.</li>
+        <li><b>Клавиши:</b> Ctrl+N — новая задача, Ctrl+1…4 — разделы.</li>
+        <li><b>Трей:</b> закрытое окно не мешает напоминаниям.</li>
+      </ul>
+    </div>
+    <img class="shot wide" src="img/desktop.webp" width="1440" height="860" alt="DayFlow на компьютере">
+  </div>
+</section>
+
+<section class="slide" aria-label="Слайд 6">
+  <div class="two">
+    <div>
+      <div class="kicker">Безопасность</div>
+      <h2>Синхронизация, которую сервер не может прочитать</h2>
+      <ul class="pts">
+        <li><b>Код из 24 символов</b> связывает телефон и ПК, регистрации нет.</li>
+        <li><b>Шифрование AES-GCM</b> на устройстве до отправки: сервер хранит только шифротекст.</li>
+        <li><b>Без сети</b> всё работает: данные лежат на устройстве, есть резервные копии в файл.</li>
+      </ul>
+    </div>
+    <img class="shot" src="img/g-sync.webp" width="390" height="844" alt="Экран «Синхронизация»">
+  </div>
+</section>
+
+<section class="slide" aria-label="Слайд 7">
+  <div class="two">
+    <div>
+      <div class="kicker">iPhone</div>
+      <h2>Виджет и напоминания при закрытом приложении</h2>
+      <p>Сервер на Cloudflare Workers рассылает пуш по расписанию на 14 дней вперёд. Виджет на экране «Домой» через Scriptable показывает задачи дня.</p>
+    </div>
+    <img class="shot" src="img/home.webp" width="390" height="844" alt="Главная DayFlow на телефоне">
+  </div>
+</section>
+
+<section class="slide" aria-label="Слайд 8">
+  <div class="kicker">Проверка</div>
+  <h2>Как проверено</h2>
+  <div class="cards">
+    <div class="card"><div class="num">195</div><span>автотестов приложения: разбор фраз, повторы, слияние при синхронизации, статистика</span></div>
+    <div class="card"><div class="num">5</div><span>тестов сервера: проверка входных данных, расписание пушей, CORS</span></div>
+    <div class="card"><div class="num">380–1920</div><span>пикселей ширины проверены без горизонтальной прокрутки и ошибок</span></div>
+  </div>
+  <p style="margin-top:22px">Сборки .exe, .apk и Windows 7 собираются автоматически на GitHub при каждом изменении.</p>
+</section>
+
+<section class="slide" aria-label="Слайд 9">
+  <div class="kicker">Итог</div>
+  <h2>Попробуйте DayFlow</h2>
+  <p>Бесплатно, без регистрации, код открыт.</p>
+  <div>
+    <a class="btn" href="./#get">Скачать</a>
+    <a class="btn ghost" href="../">Открыть в браузере</a>
+    <a class="btn ghost" href="guide.html">Инструкция</a>
+  </div>
+  <p style="margin-top:28px">Спасибо за внимание! Готов ответить на вопросы.</p>
+</section>
+
+<nav class="bar" aria-label="Навигация по слайдам">
+  <a href="./">← На сайт</a>
+  <span class="hide-s" style="color:var(--muted);font-size:14px">Стрелки ← → или клик</span>
+  <div class="nav">
+    <button id="prev" aria-label="Предыдущий слайд">‹</button>
+    <span id="count" aria-live="polite">1 / 9</span>
+    <button id="next" aria-label="Следующий слайд">›</button>
+  </div>
+</nav>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')]
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1))
+  const show = (n) => {
+    i = Math.max(0, Math.min(slides.length - 1, n))
+    slides.forEach((s, k) => s.classList.toggle('on', k === i))
+    document.getElementById('count').textContent = `${i + 1} / ${slides.length}`
+    history.replaceState(null, '', '#' + (i + 1))
+  }
+  document.getElementById('prev').onclick = () => show(i - 1)
+  document.getElementById('next').onclick = () => show(i + 1)
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1) }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1) }
+    if (e.key === 'Home') show(0)
+    if (e.key === 'End') show(slides.length - 1)
+  })
+  // Клик по пустому месту слайда — вперёд; ссылки и кнопки работают как обычно.
+  slides.forEach((s) => s.addEventListener('click', (e) => { if (!e.target.closest('a,button')) show(i + 1) }))
+  show(i)
+</script>
+</body>
+</html>

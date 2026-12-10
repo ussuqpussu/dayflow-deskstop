@@ -147,3 +147,4 @@ p { margin: 0; }
   .devices { margin-bottom: 10%; padding-right: 12%; }
   .devices .phone { width: 34%; border-width: 4px; border-radius: 18px; }
 }
+@media (max-width: 900px) { .top nav .nav-anchor { display: none; } }

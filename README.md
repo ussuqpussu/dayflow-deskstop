@@ -6,6 +6,10 @@
 - Приложение в браузере: https://ussuqpussu.github.io/dayflow-deskstop/
 - Файлы .apk и .exe: [Releases](https://github.com/ussuqpussu/dayflow-deskstop/releases/latest)
 
+## Учебный проект
+
+Автор и вся команда — Артём. Сайт: https://ussuqpussu.github.io/dayflow-deskstop/about/ · [инструкция](https://ussuqpussu.github.io/dayflow-deskstop/about/guide.html) · [презентация](https://ussuqpussu.github.io/dayflow-deskstop/about/slides.html) · текст защиты: `docs/defense.md`.
+
 ## Главная мысль
 
 Задачи живут на устройстве (IndexedDB), поэтому всё работает без интернета и без регистрации. Сервер нужен только для двух вещей: присылать пуши на iPhone и переносить данные между устройствами. Синхронизация идёт по коду из 24 символов, данные шифруются на устройстве (AES-GCM), сервер хранит только шифротекст.
