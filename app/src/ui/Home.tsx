@@ -4,6 +4,7 @@ import { compareTasks, groupTasks, matchesQuery, summarizeDay, type GroupKey } f
 import { expandRange, homeItems, type Item } from '../domain/expand'
 import type { Category, Occurrence, Task } from '../domain/types'
 import { Icon } from './Icon'
+import { nativeKind } from './native'
 import { countActive, matchesFilters, NO_FILTERS, type Filters } from '../domain/filters'
 import { FiltersSheet } from './FiltersSheet'
 import { TaskRow } from './TaskRow'
@@ -145,7 +146,7 @@ export function Home({ tasks, occs, cats, today, now, onToggle, onOpen, onRemind
             <div className="banner" style={{ marginTop: 12 }}>
               <div className="tx">
                 <b>{backupDays === null ? 'Сохраните резервную копию' : `Копии не было ${backupDays} ${plural(backupDays, ['день', 'дня', 'дней'])}`}</b>
-                Задачи хранятся только на этом телефоне
+                {nativeKind() === 'desktop' ? 'Задачи хранятся только на этом компьютере' : 'Задачи хранятся только на этом устройстве'}
               </div>
               <button className="wbtn" onClick={onBackup}>Сохранить</button>
             </div>

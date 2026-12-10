@@ -124,6 +124,16 @@ export function parsePhrase(input: string, today: LocalDate): Parsed {
     } else if ((m = take(new RegExp(`${B}(\\d{1,2})(?:-?(?:го|е))?\\s+(январ\\p{L}*|феврал\\p{L}*|март\\p{L}*|апрел\\p{L}*|ма[яй]|июн\\p{L}*|июл\\p{L}*|август\\p{L}*|сентябр\\p{L}*|октябр\\p{L}*|ноябр\\p{L}*|декабр\\p{L}*)(?:\\s+(\\d{4}))?${E}`, 'u')))) {
       const key = Object.keys(MONTHS).find((k) => m![2].startsWith(k))!
       date = buildDate(Number(m[1]), MONTHS[key], m[3] ? Number(m[3]) : null, today)
+    } else if ((m = take(new RegExp(`${B}(?:к\\s+)?(\\d{1,2})(?:-?(?:го|е))?\\s+числ\\p{L}*${E}`, 'u')))) {
+      // «25 числа» — ближайшее такое число: в этом месяце или в следующем.
+      const d = Number(m[1])
+      if (d >= 1 && d <= 31) {
+        const t = parseLocalDate(today)
+        const last = (y: number, mo: number) => new Date(y, mo + 1, 0).getDate()
+        let cand = new Date(t.getFullYear(), t.getMonth(), Math.min(d, last(t.getFullYear(), t.getMonth())))
+        if (toLocalDate(cand) < today) cand = new Date(t.getFullYear(), t.getMonth() + 1, Math.min(d, last(t.getFullYear(), t.getMonth() + 1)))
+        date = toLocalDate(cand)
+      }
     } else if ((m = take(new RegExp(`${B}(?:(?:в|во|до|к)\\s+(?:(следующ\\p{L}*|эт\\p{L}*)\\s+)?|(следующ\\p{L}*)\\s+)${WD}${E}`, 'u')))) {
       // День недели — только с предлогом («в среду») или «следующий»: «купить среду» не дата.
       const next = m[1] ?? m[2]
