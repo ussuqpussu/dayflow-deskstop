@@ -2,9 +2,9 @@
 
 Ежедневник: задачи, календарь и напоминания. Одно приложение работает на iPhone (PWA), Android (.apk) и Windows (.exe).
 
-- Сайт: https://ussuqpussu.github.io/dayflow/about/
-- Приложение в браузере: https://ussuqpussu.github.io/dayflow/
-- Файлы .apk и .exe: [Releases](https://github.com/ussuqpussu/dayflow/releases/latest)
+- Сайт: https://ussuqpussu.github.io/dayflow-deskstop/about/
+- Приложение в браузере: https://ussuqpussu.github.io/dayflow-deskstop/
+- Файлы .apk и .exe: [Releases](https://github.com/ussuqpussu/dayflow-deskstop/releases/latest)
 
 ## Главная мысль
 

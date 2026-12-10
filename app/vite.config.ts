@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// На GitHub Pages сайт живёт в подпапке репозитория: BASE_PATH=/dayflow/
+// На GitHub Pages сайт живёт в подпапке репозитория: BASE_PATH=/dayflow-deskstop/
 const base = process.env.BASE_PATH ?? '/'
 
 // Версия для экрана «О приложении»: номер из package.json и дата сборки.

@@ -35,8 +35,8 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          BASE_PATH: /dayflow/
-      # Сайт о приложении: https://ussuqpussu.github.io/dayflow/about/
+          BASE_PATH: /dayflow-deskstop/
+      # Сайт о приложении: https://ussuqpussu.github.io/dayflow-deskstop/about/
       - run: cp -r ../site dist/about
       - uses: actions/upload-pages-artifact@v3
         with:
