@@ -106,6 +106,26 @@ export function More(props: Props) {
   )
 }
 
+/** Содержимое раздела настроек для версии ПК: те же экраны, что в «Ещё», без слоя поверх. */
+export function SettingsSection(props: Omit<Props, 'setSub'> & { sub: Exclude<Sub, null>; onBack: () => void }) {
+  const { tasks, cats, today, now, onToggle, onOpen, notify, sub, onBack } = props
+  const catMap = new Map(cats.map((c) => [c.id, c]))
+  const live = tasks.filter((t) => t.deletedAt === null)
+  const row = (t: Task) => <TaskRow key={t.id} task={asItem(t)} cat={t.categoryId ? catMap.get(t.categoryId) : undefined} today={today} now={now} onToggle={onToggle} onOpen={onOpen} />
+  if (sub === 'archive') {
+    const archive = live.filter((t) => t.status !== 'active').sort((a, b) => (b.completedAt ?? b.updatedAt) - (a.completedAt ?? a.updatedAt))
+    return <div className="screen"><Back onClick={onBack} title="Архив" /><div className="hint" style={{ marginBottom: 10 }}>Выполненные и отменённые задачи.</div>{archive.length ? <div className="list">{archive.map(row)}</div> : <div className="empty">Архив пуст</div>}</div>
+  }
+  if (sub === 'trash') return <Trash tasks={tasks.filter((t) => t.deletedAt !== null).sort((a, b) => (b.deletedAt ?? 0) - (a.deletedAt ?? 0))} today={today} onBack={onBack} notify={notify} />
+  if (sub === 'cats') return <Categories cats={cats} tasks={live} onBack={onBack} notify={notify} />
+  if (sub === 'about') return <About onBack={onBack} />
+  if (sub === 'backup') return <BackupScreen onBack={onBack} notify={notify} />
+  if (sub === 'notify') return <NotificationsScreen cats={cats} onBack={onBack} notify={notify} />
+  if (sub === 'sync') return <SyncScreen onBack={onBack} notify={notify} />
+  if (sub === 'widgets') return <WidgetsScreen onBack={onBack} notify={notify} />
+  return null
+}
+
 function Trash({ tasks, today, onBack, notify }: { tasks: Task[]; today: string; onBack: () => void; notify: Props['notify'] }) {
   const [confirm, setConfirm] = useState<Task | null>(null)
   return (

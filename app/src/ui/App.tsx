@@ -12,6 +12,8 @@ import { TaskDetails } from './TaskDetails'
 import { Layer, type LayerHandle } from './Layer'
 import { captureRows, playRows } from './motion'
 import { TaskSheet } from './TaskSheet'
+import { Desk } from './desk/Desk'
+import './desk/desk.css'
 import { scheduleSync, syncSchedule } from './push'
 import { listenNativeTaps } from './native'
 import { scheduleWidgetSync, syncWidget } from './widgetSync'
@@ -141,7 +143,7 @@ export function App() {
   useEffect(() => {
     const tabs: Tab[] = ['home', 'cal', 'stats', 'more']
     const onKey = (e: KeyboardEvent) => {
-      if (!(e.ctrlKey || e.metaKey) || e.altKey || document.querySelector('.sheet')) return
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || document.querySelector('.sheet') || document.querySelector('.desk')) return
       const k = e.key.toLowerCase()
       if (k === 'n' || k === 'т') {
         e.preventDefault()
@@ -162,13 +164,19 @@ export function App() {
     () => matchMedia('(min-width: 1200px)').matches,
   )
 
+  // Окно шире 1100 px: отдельная версия для ПК (боковая панель, строка ввода, правая панель).
+  const desk = useSyncExternalStore(
+    (cb) => { const mq = matchMedia('(min-width: 1100px)'); mq.addEventListener('change', cb); return () => mq.removeEventListener('change', cb) },
+    () => matchMedia('(min-width: 1100px)').matches,
+  )
+
   if (!tasks || !occs) return <div className="screen"><div className="empty">Загрузка…</div></div>
 
   const opened = resolve(open)
   let content
   let detail = null
   // Рядом со списком задача открывается только на Главной и в Календаре.
-  const paired = split && (tab === 'home' || tab === 'cal')
+  const paired = desk || (split && (tab === 'home' || tab === 'cal'))
   if (open && opened) {
     detail = (
       <TaskDetails
@@ -210,6 +218,45 @@ export function App() {
   const sheetItem = sheet?.ref ? resolve(sheet.ref) : null
 
 
+  const sheetEl = sheet && (
+    <TaskSheet
+      key={sheetItem?.key ?? 'new'}
+      task={sheetItem}
+      preset={sheet.preset}
+      cats={cats}
+      tasks={tasks}
+      occs={occs}
+      today={today}
+      onClose={() => setSheet(null)}
+      onSaved={(t, created) => {
+        setSheet(null)
+        notify(created ? `Создано: ${t.title}` : 'Сохранено')
+      }}
+    />
+  )
+  const toastEl = toast && (
+    <div className="toast" role="status" key={toast.id}>
+      <span>{toast.text}</span>
+      {toast.undo && <button className="btn" onClick={() => { toast.undo?.(); setToast(null) }}>Отменить</button>}
+    </div>
+  )
+
+  if (desk) {
+    return (
+      <>
+        <Desk tasks={tasks} occs={occs} cats={cats} today={today} now={now}
+          opened={open ? opened : null} detail={detail}
+          onOpen={openItem} onCloseDetail={() => { setOpen(null); setFromPush(false) }}
+          onToggle={toggle} onEdit={(it) => setSheet({ ref: refOf(it) })}
+          onNewFull={(preset) => setSheet({ ref: null, preset })} notify={notify}
+          backupDue={backupAge.loaded && backupOverdue(backupAge.days) && tasks.some((t) => t.deletedAt === null)}
+          sheetOpen={!!sheet} />
+        {sheetEl}
+        {toastEl}
+      </>
+    )
+  }
+
   return (
     <>
       {paired ? (
@@ -233,28 +280,8 @@ export function App() {
         {tabBtn('stats', 'chart', 'Статистика')}
         {tabBtn('more', 'dots', 'Ещё')}
       </nav>
-      {sheet && (
-        <TaskSheet
-          key={sheetItem?.key ?? 'new'}
-          task={sheetItem}
-          preset={sheet.preset}
-          cats={cats}
-          tasks={tasks}
-          occs={occs}
-          today={today}
-          onClose={() => setSheet(null)}
-          onSaved={(t, created) => {
-            setSheet(null)
-            notify(created ? `Создано: ${t.title}` : 'Сохранено')
-          }}
-        />
-      )}
-      {toast && (
-        <div className="toast" role="status" key={toast.id}>
-          <span>{toast.text}</span>
-          {toast.undo && <button className="btn" onClick={() => { toast.undo?.(); setToast(null) }}>Отменить</button>}
-        </div>
-      )}
+      {sheetEl}
+      {toastEl}
     </>
   )
 }

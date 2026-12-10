@@ -17,7 +17,7 @@ const REASON: Record<string, string> = {
   'no-server': 'Сервер напоминаний ещё не подключён к этой сборке приложения.',
   'not-installed': 'На iPhone уведомления работают только в приложении с экрана «Домой». Откройте сайт в Safari → «Поделиться» → «На экран Домой» и запустите DayFlow оттуда.',
   unsupported: 'Этот браузер не поддерживает веб-уведомления. Нужен iOS 16.4 или новее.',
-  denied: 'Уведомления запрещены. Включите их: Настройки iPhone → Уведомления → DayFlow.',
+  denied: 'Уведомления запрещены. Разрешите их для DayFlow в настройках системы или браузера (на iPhone: Настройки → Уведомления → DayFlow).',
 }
 
 function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
